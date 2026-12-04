@@ -477,6 +477,31 @@ footer.site-foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-
 .soon-lang h2 { font-family: var(--f-display); font-size: clamp(22px, 4vw, 30px); font-weight: 700; letter-spacing: -0.01em; }
 .soon-lang p { color: var(--muted); max-width: 46ch; }
 .soon-lang .btn { margin-top: 8px; }
+/* ===== Азбуки других языков ===== */
+.lat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.lcell { position: relative; text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 10px; background: var(--surface-solid); display: grid; gap: 2px; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.lcell:hover { border-color: var(--accent); transform: translateY(-2px); }
+.lcell.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.lcell .L { font-family: var(--f-display); font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.lcell .L small { font-size: .62em; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.lcell .nm { font-size: 13px; color: var(--accent); font-weight: 600; }
+.lcell .ex { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.lcell.special .L { color: var(--plum); }
+.lcell.special::after { content: 'особая'; position: absolute; top: 9px; right: 10px; font-size: 10px; letter-spacing: .04em; color: var(--plum); }
+.lat-detail { margin: 0 0 18px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.lat-detail .bigL { font-family: var(--f-display); font-size: 64px; font-weight: 700; line-height: 1; color: var(--accent); min-width: 1.6em; }
+.lat-detail .info { display: grid; gap: 4px; flex: 1 1 240px; }
+.lat-detail .info b { font-size: 16px; }
+.lat-detail .info span { color: var(--muted); font-size: 14px; }
+.lat-detail .info .w { color: var(--text, inherit); font-size: 15px; }
+.lang-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.combo { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.combo button { text-align: left; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--surface-solid); font-size: 14px; }
+.combo button:hover { border-color: var(--accent); }
+.combo button b { font-family: var(--f-display); font-size: 17px; margin-right: 6px; }
+.combo button span { color: var(--muted); font-size: 12px; display: block; }
+.soon-row { margin-top: 28px; padding: 14px 18px; display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--muted); }
+
 .nav-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 860px) { .nav-tools { margin-left: auto; } }
 :root[data-scene] .page-head h2, :root[data-scene] .page-head p, :root[data-scene] .hero-inner { text-shadow: 0 1px 12px var(--bg); }
@@ -788,24 +813,38 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
 <!-- АНГЛИЙСКИЙ (заглушка) -->
 <section id="view-english" class="view" hidden>
   <div class="wrap gutter page">
-    <div class="card soon-lang">
-      <div class="soon-aa" aria-hidden="true">Aa</div>
-      <h2>Английский скоро появится</h2>
-      <p>Ведутся работы. Через некоторое время этот раздел будет добавлен.</p>
-      <button class="btn primary lg" id="langBack" data-back-ja type="button">Вернуться к японскому</button>
+    <div class="page-head">
+      <div>
+        <h2>Английский алфавит <span class="jp">ABC</span></h2>
+        <p>26 букв. Нажмите на букву — услышите её название и пример слова. Русские подсказки приблизительные: в английском много звуков, которых нет в русском.</p>
+      </div>
     </div>
+    <div class="card lat-detail" id="enDet"></div>
+    <div class="lat-grid" id="enGrid"></div>
+    <h3 class="sub-h">Буквосочетания</h3>
+    <p class="sub-p">Эти пары букв читаются как один звук.</p>
+    <div class="combo" id="enCombo"></div>
+    <p class="lang-note" id="enVoice"></p>
+    <div class="card soon-row"><span aria-hidden="true">🛠</span><span>Слова, грамматика, фразы и тренажёр для этого языка в разработке — появятся позже.</span><button class="btn" data-back-ja type="button" style="margin-left:auto">К японскому</button></div>
   </div>
 </section>
 
 <!-- НОРВЕЖСКИЙ (заглушка) -->
 <section id="view-norsk" class="view" hidden>
   <div class="wrap gutter page">
-    <div class="card soon-lang">
-      <div class="soon-aa" aria-hidden="true">Æøå</div>
-      <h2>Норвежский скоро появится</h2>
-      <p>Ведутся работы. Через некоторое время этот раздел будет добавлен.</p>
-      <button class="btn primary lg" data-back-ja type="button">Вернуться к японскому</button>
+    <div class="page-head">
+      <div>
+        <h2>Норвежский алфавит <span class="jp">ÆØÅ</span></h2>
+        <p>29 букв: латиница плюс Æ, Ø и Å в конце. Нажмите на букву — услышите её название и пример слова (букмол).</p>
+      </div>
     </div>
+    <div class="card lat-detail" id="noDet"></div>
+    <div class="lat-grid" id="noGrid"></div>
+    <h3 class="sub-h">Буквосочетания</h3>
+    <p class="sub-p">Частые сочетания, которые читаются не по буквам.</p>
+    <div class="combo" id="noCombo"></div>
+    <p class="lang-note" id="noVoice"></p>
+    <div class="card soon-row"><span aria-hidden="true">🛠</span><span>Слова, грамматика, фразы и тренажёр для этого языка в разработке — появятся позже.</span><button class="btn" data-back-ja type="button" style="margin-left:auto">К японскому</button></div>
   </div>
 </section>
 
@@ -1254,6 +1293,71 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
     el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
   }
 
+
+  // ===================== АЗБУКИ: АНГЛИЙСКИЙ И НОРВЕЖСКИЙ =====================
+  // [буква, название по-русски, как звучит, слово, перевод, особая?]
+  const ALPHA = {
+    en: { lang: 'en-GB', re: /^en/i, name: 'английский', letters: [
+      ['A','эй','«э» в cat, «эй» в name','apple','яблоко'],['B','би','«б»','book','книга'],['C','си','«к», перед e, i, y — «с»','cat','кошка'],
+      ['D','ди','«д», язык выше, у дёсен','dog','собака'],['E','и','«э» в bed, «и» в he','egg','яйцо'],['F','эф','«ф»','fish','рыба'],
+      ['G','джи','«г», перед e, i часто «дж»','game','игра'],['H','эйч','лёгкий выдох, мягче русского «х»','house','дом'],['I','ай','«и» в sit, «ай» в ice','ice','лёд'],
+      ['J','джей','«дж»','juice','сок'],['K','кей','«к»; перед n не читается (know)','key','ключ'],['L','эл','«л»','lion','лев'],
+      ['M','эм','«м»','moon','луна'],['N','эн','«н»','night','ночь'],['O','оу','«о» в hot, «оу» в go','orange','апельсин'],
+      ['P','пи','«п» с придыханием','pen','ручка'],['Q','кью','почти всегда qu — «кв»','queen','королева'],['R','а(р)','язык не вибрирует, кончик загнут назад','red','красный'],
+      ['S','эс','«с», между гласными часто «з»','sun','солнце'],['T','ти','«т» с придыханием, у дёсен','tree','дерево'],['U','ю','«а» в cup, «ю» в use','umbrella','зонт'],
+      ['V','ви','«в»','voice','голос'],['W','дабл-ю','губы трубочкой, короткое «у»','water','вода'],['X','экс','«кс»','box','коробка'],
+      ['Y','уай','«й» в начале, «ай» или «и» в других местах','yes','да'],['Z','зед (амер. зи)','«з»','zoo','зоопарк'],
+    ], combos: [
+      ['th','язык между зубами: глухо в think, звонко в this','think'],['sh','«ш»','ship'],['ch','«ч»','chair'],
+      ['ph','«ф»','phone'],['ng','носовое «н», без «г» на конце','sing'],['ee','долгое «и»','tree'],['oo','долгое «у»','moon'],['wh','«в» губами трубочкой','what'],
+    ] },
+    no: { lang: 'nb-NO', re: /^(nb|no|nn)/i, name: 'норвежский', letters: [
+      ['A','а','«а»','and','утка'],['B','бе','«б»','bok','книга'],['C','се','«с» или «к», только в заимствованиях','cirkus','цирк'],
+      ['D','де','«д»; в конце слова часто не читается','dag','день'],['E','е','«е» / «э»; безударная — короткое «э»','elg','лось'],['F','эфф','«ф»','fisk','рыба'],
+      ['G','ге','«г»; перед i, y — «й»','gutt','мальчик'],['H','хо','лёгкий выдох; перед j, v не читается','hus','дом'],['I','и','«и»','is','лёд'],
+      ['J','йе','«й»','ja','да'],['K','ко','«к»; перед i, y — «щ»','katt','кошка'],['L','элль','«л»','lys','свет'],
+      ['M','эмм','«м»','melk','молоко'],['N','энн','«н»','natt','ночь'],['O','у','чаще «у», иногда «о»','ord','слово'],
+      ['P','пе','«п»','pike','девочка'],['Q','ку','«к», только в заимствованиях','quiz','викторина'],['R','эрр','раскатистое «р» (на юго-западе — картавое)','rød','красный'],
+      ['S','эсс','«с»','sol','солнце'],['T','те','«т»','tre','дерево'],['U','ю','«ю» с вытянутыми вперёд губами','ut','наружу'],
+      ['V','ве','«в»','vann','вода'],['W','доббельт-ве','«в», только в заимствованиях','wienerbrød','слойка'],['X','экс','«кс»','xylofon','ксилофон'],
+      ['Y','ю','«и» с губами трубочкой (как немецкое ü)','ny','новый'],['Z','сетт','«с», только в заимствованиях','zebra','зебра'],
+      ['Æ','э','широкое «э», рот открыт шире','ærlig','честный',1],['Ø','ё','«ё» без «й», губы округлены','øye','глаз',1],['Å','о','долгое «о»','år','год',1],
+    ], combos: [
+      ['kj','мягкое «щ»','kjøre'],['tj','мягкое «щ»','tjue'],['sj','«ш»','sjø'],['skj','«ш»','skje'],
+      ['rs','«ш»','norsk'],['gj','«й»','gjest'],['hj','«й»','hjem'],['ei','«эй»','hei'],
+    ] },
+  };
+  const latVoice = {};
+  function pickLatVoices() { try { const vs = speechSynthesis.getVoices(); Object.entries(ALPHA).forEach(([k, A]) => { latVoice[k] = vs.find(v => A.re.test(v.lang)) || null; }); } catch (e) {} ['en', 'no'].forEach(k => { const el = $(k + 'Voice'); if (el) el.textContent = !canSpeak ? 'Ваш браузер не умеет озвучивать текст.' : latVoice[k] ? '' : `В вашем браузере не найден ${ALPHA[k].name} голос, поэтому озвучка может звучать с акцентом или не работать. Лучше всего голоса есть в Edge и Chrome.`; }); }
+  if (canSpeak) { pickLatVoices(); try { speechSynthesis.addEventListener('voiceschanged', pickLatVoices); } catch (e) {} }
+  function sayLat(k, text) {
+    if (!canSpeak) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = ALPHA[k].lang; if (latVoice[k]) u.voice = latVoice[k]; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {}
+  }
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function showLat(k, i, say) {
+    const [L, nm, snd, w, tr] = ALPHA[k].letters[i];
+    $(k + 'Det').innerHTML = `<div class="bigL" aria-hidden="true">${esc(L)}${esc(L.toLowerCase())}</div>
+      <div class="info"><b>${esc(L)} — «${esc(nm)}»</b><span>Звук: ${esc(snd)}</span><span class="w">Пример: <b>${esc(w)}</b> — ${esc(tr)}</span></div>
+      <button class="btn" type="button" data-say="${k}:${i}">🔊 Послушать</button>`;
+    document.querySelectorAll('#' + k + 'Grid .lcell').forEach((c, j) => c.classList.toggle('on', j === i));
+    if (say) { sayLat(k, L); setTimeout(() => sayLat(k, w), 900); }
+  }
+  function renderLat(k) {
+    const A = ALPHA[k], g = $(k + 'Grid');
+    if (!g || g.dataset.done) return;
+    g.dataset.done = '1';
+    g.innerHTML = A.letters.map(([L, nm, , w, tr, sp], i) => `<button type="button" class="lcell${sp ? ' special' : ''}" data-lat="${k}:${i}" aria-label="${esc(L)}, ${esc(nm)}, пример ${esc(w)}">
+      <span class="L">${esc(L)}<small>${esc(L.toLowerCase())}</small></span><span class="nm">${esc(nm)}</span><span class="ex">${esc(w)} — ${esc(tr)}</span></button>`).join('');
+    $(k + 'Combo').innerHTML = A.combos.map(([c, snd, w]) => `<button type="button" data-combo="${k}:${esc(w)}"><b>${esc(c)}</b>${esc(w)}<span>${esc(snd)}</span></button>`).join('');
+    showLat(k, 0, false);
+  }
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-lat]'); if (c) { const [k, i] = c.dataset.lat.split(':'); showLat(k, +i, true); return; }
+    const sb = e.target.closest('[data-say]'); if (sb) { const [k, i] = sb.dataset.say.split(':'); const r = ALPHA[k].letters[+i]; sayLat(k, r[0]); setTimeout(() => sayLat(k, r[3]), 900); return; }
+    const cb = e.target.closest('[data-combo]'); if (cb) { const [k, w] = cb.dataset.combo.split(':'); sayLat(k, w); }
+  });
+
   // ===================== НАВИГАЦИЯ =====================
   const VIEWS = ['home', 'test', 'azbuka', 'kandzi', 'grammatika', 'frazy', 'trener', 'prazdniki', 'podderzhka', 'english', 'norsk'];
   const LANG_VIEW = { en: 'english', no: 'norsk' }; // языки, которые пока в разработке
@@ -1269,6 +1373,8 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
     if (v === 'trener' && !q) nextQ();
     if (v === 'home') renderHome();
     if (v === 'prazdniki') renderHolidays();
+    if (v === 'english') renderLat('en');
+    if (v === 'norsk') renderLat('no');
     if (v === 'test') { $('testIntro').hidden = false; $('testRun').hidden = true; $('testResult').hidden = true; }
     // примерка платного фона действует только на странице «Поддержать»
     if (v !== 'podderzhka' && window.__scene) window.__scene.endPreview();
