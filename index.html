@@ -1824,8 +1824,10 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
       const r = await fetch('status.json?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) return;
       const st = await r.json();
-      $('maint').hidden = !st.maintenance;
-      if (st.maintenance && st.message) $('maintText').textContent = st.message;
+      // необязательное поле until («2026-12-04T11:00:00+03:00»): после этого времени плашка сама исчезает
+      const on = st.maintenance && !(st.until && Date.parse(st.until) <= Date.now());
+      $('maint').hidden = !on;
+      if (on && st.message) $('maintText').textContent = st.message;
     } catch (e) {}
   }
   checkStatus(); setInterval(checkStatus, 60000);
