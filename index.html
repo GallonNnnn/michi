@@ -575,6 +575,7 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
       <div class="mode-switch lang-switch" id="langSwitch" role="group" aria-label="Язык изучения">
         <button data-lang="ja" title="Японский" aria-pressed="true">日本語</button>
         <button data-lang="en" title="English" aria-pressed="false">English</button>
+        <button data-lang="no" title="Norsk" aria-pressed="false">Norsk</button>
       </div>
       <button class="ev-btn" id="evBtn" data-go="prazdniki" hidden>
         <span class="ev-spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></span>
@@ -791,7 +792,19 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
       <div class="soon-aa" aria-hidden="true">Aa</div>
       <h2>Английский скоро появится</h2>
       <p>Ведутся работы. Через некоторое время этот раздел будет добавлен.</p>
-      <button class="btn primary lg" id="langBack" type="button">Вернуться к японскому</button>
+      <button class="btn primary lg" id="langBack" data-back-ja type="button">Вернуться к японскому</button>
+    </div>
+  </div>
+</section>
+
+<!-- НОРВЕЖСКИЙ (заглушка) -->
+<section id="view-norsk" class="view" hidden>
+  <div class="wrap gutter page">
+    <div class="card soon-lang">
+      <div class="soon-aa" aria-hidden="true">Æøå</div>
+      <h2>Норвежский скоро появится</h2>
+      <p>Ведутся работы. Через некоторое время этот раздел будет добавлен.</p>
+      <button class="btn primary lg" data-back-ja type="button">Вернуться к японскому</button>
     </div>
   </div>
 </section>
@@ -1242,7 +1255,8 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
   }
 
   // ===================== НАВИГАЦИЯ =====================
-  const VIEWS = ['home', 'test', 'azbuka', 'kandzi', 'grammatika', 'frazy', 'trener', 'prazdniki', 'podderzhka', 'english'];
+  const VIEWS = ['home', 'test', 'azbuka', 'kandzi', 'grammatika', 'frazy', 'trener', 'prazdniki', 'podderzhka', 'english', 'norsk'];
+  const LANG_VIEW = { en: 'english', no: 'norsk' }; // языки, которые пока в разработке
   let lastJa = 'home'; // последний раздел японского — туда возвращаемся с переключателя языка
   let current = 'home';
   function go(v, keepScroll) {
@@ -1259,15 +1273,16 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
     // примерка платного фона действует только на странице «Поддержать»
     if (v !== 'podderzhka' && window.__scene) window.__scene.endPreview();
     // язык: английский пока заглушка, поэтому он не сохраняется и при следующем заходе открывается японский
-    if (v !== 'english') lastJa = v;
-    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === (v === 'english' ? 'en' : 'ja'))));
+    const langNow = Object.keys(LANG_VIEW).find(k => LANG_VIEW[k] === v) || 'ja';
+    if (langNow === 'ja') lastJa = v;
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === langNow)));
     try { window.dispatchEvent(new CustomEvent('kana-view', { detail: v })); } catch (e) {}
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
-    if (v !== 'english') store.set('kana.view', v);
+    if (langNow === 'ja') store.set('kana.view', v);
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
-  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => go(b.dataset.lang === 'en' ? 'english' : (current === 'english' ? lastJa : current)));
-  $('langBack').onclick = () => go(lastJa);
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => go(LANG_VIEW[b.dataset.lang] || lastJa));
+  document.querySelectorAll('[data-back-ja]').forEach(b => b.onclick = () => go(lastJa));
 
   function setLevel(l) {
     level = l; store.set('kana.level', l);
