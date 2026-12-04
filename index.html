@@ -470,6 +470,13 @@ footer.site-foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-
 .mode-switch button { border: 0; background: none; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; min-width: 34px; }
 .mode-switch button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .mode-switch button[aria-pressed="true"] { background: var(--plum); color: var(--bg); }
+.lang-switch button { min-width: 0; padding: 5px 12px; }
+.lang-switch button[data-lang="ja"] { font-family: var(--f-kana); }
+.soon-lang { max-width: 640px; margin: 24px auto 0; padding: 40px 28px; text-align: center; display: grid; justify-items: center; gap: 12px; }
+.soon-lang .soon-aa { font-family: var(--f-display); font-size: clamp(64px, 14vw, 104px); font-weight: 700; line-height: 1; color: var(--accent); letter-spacing: -0.03em; }
+.soon-lang h2 { font-family: var(--f-display); font-size: clamp(22px, 4vw, 30px); font-weight: 700; letter-spacing: -0.01em; }
+.soon-lang p { color: var(--muted); max-width: 46ch; }
+.soon-lang .btn { margin-top: 8px; }
 .nav-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 860px) { .nav-tools { margin-left: auto; } }
 :root[data-scene] .page-head h2, :root[data-scene] .page-head p, :root[data-scene] .hero-inner { text-shadow: 0 1px 12px var(--bg); }
@@ -565,6 +572,10 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
       <button data-go="podderzhka">Поддержать</button>
     </div>
     <div class="nav-tools">
+      <div class="mode-switch lang-switch" id="langSwitch" role="group" aria-label="Язык изучения">
+        <button data-lang="ja" title="Японский" aria-pressed="true">日本語</button>
+        <button data-lang="en" title="English" aria-pressed="false">English</button>
+      </div>
       <button class="ev-btn" id="evBtn" data-go="prazdniki" hidden>
         <span class="ev-spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></span>
         <span class="ev-txt"><span class="ev-lbl">Ивент</span><b id="evName"></b></span>
@@ -770,6 +781,18 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
     <article class="lesson card hol-now" id="holNow" hidden></article>
     <h3 class="sub-h" id="holListTitle">Скоро откроются</h3>
     <div class="hol-grid" id="holList"></div>
+  </div>
+</section>
+
+<!-- АНГЛИЙСКИЙ (заглушка) -->
+<section id="view-english" class="view" hidden>
+  <div class="wrap gutter page">
+    <div class="card soon-lang">
+      <div class="soon-aa" aria-hidden="true">Aa</div>
+      <h2>Английский скоро появится</h2>
+      <p>Ведутся работы. Через некоторое время этот раздел будет добавлен.</p>
+      <button class="btn primary lg" id="langBack" type="button">Вернуться к японскому</button>
+    </div>
   </div>
 </section>
 
@@ -1219,7 +1242,8 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
   }
 
   // ===================== НАВИГАЦИЯ =====================
-  const VIEWS = ['home', 'test', 'azbuka', 'kandzi', 'grammatika', 'frazy', 'trener', 'prazdniki', 'podderzhka'];
+  const VIEWS = ['home', 'test', 'azbuka', 'kandzi', 'grammatika', 'frazy', 'trener', 'prazdniki', 'podderzhka', 'english'];
+  let lastJa = 'home'; // последний раздел японского — туда возвращаемся с переключателя языка
   let current = 'home';
   function go(v, keepScroll) {
     if (v === 'levels-anchor') { go('home', true); $('levels-anchor').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); return; }
@@ -1234,11 +1258,16 @@ canvas, img, svg { -webkit-user-drag: none; user-drag: none; -webkit-touch-callo
     if (v === 'test') { $('testIntro').hidden = false; $('testRun').hidden = true; $('testResult').hidden = true; }
     // примерка платного фона действует только на странице «Поддержать»
     if (v !== 'podderzhka' && window.__scene) window.__scene.endPreview();
+    // язык: английский пока заглушка, поэтому он не сохраняется и при следующем заходе открывается японский
+    if (v !== 'english') lastJa = v;
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === (v === 'english' ? 'en' : 'ja'))));
     try { window.dispatchEvent(new CustomEvent('kana-view', { detail: v })); } catch (e) {}
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
-    store.set('kana.view', v);
+    if (v !== 'english') store.set('kana.view', v);
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => go(b.dataset.lang === 'en' ? 'english' : (current === 'english' ? lastJa : current)));
+  $('langBack').onclick = () => go(lastJa);
 
   function setLevel(l) {
     level = l; store.set('kana.level', l);
